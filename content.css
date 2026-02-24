@@ -1,0 +1,172 @@
+/* Metabase Jalali Date Input - Content styles
+   Kept minimal to avoid breaking Metabase UI and ensure lightweight footprint. */
+
+.mb-jalali-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: 6px;
+  max-width: 280px;
+  text-align: right;
+  direction: rtl;
+}
+
+.mb-jalali-label {
+  font-size: 13px;
+  color: #4299e1;
+  font-weight: 600;
+  text-align: right;
+}
+
+.mb-jalali-input {
+  font-size: 14px;
+  padding: 11px;
+  border: 1px solid #3b4850;
+  border-radius: 5px;
+  direction: rtl;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  color: #4299e1;
+  text-align: right;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.mb-jalali-input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.25);
+}
+
+.mb-jalali-input::placeholder {
+  color: #a0aec0;
+}
+
+.mb-jalali-error {
+  font-size: 11px;
+  color: #e53e3e;
+  min-height: 16px;
+  text-align: right;
+}
+
+/* "and" between date filters – align with Persian inputs row, fix color */
+.mb-jalali-and {
+  color: #4299e1 !important;
+  align-self: center !important;
+  font-weight: 500;
+  margin-top: -20px !important;
+}
+.mb-jalali-and,
+.mb-jalali-and * {
+  color: #4299e1 !important;
+}
+
+/* Persian date picker popup */
+.mb-jalali-picker {
+  position: fixed;
+  z-index: 2147483647;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  padding: 12px;
+  min-width: 268px;
+  font-family: inherit;
+  direction: rtl;
+  text-align: right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
+}
+
+.mb-jalali-picker.mb-jalali-picker-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mb-jalali-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.mb-jalali-picker-month-year {
+  font-weight: 600;
+  font-size: 14px;
+  color: #2d3748;
+}
+
+.mb-jalali-picker-nav {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: #edf2f7;
+  color: #4299e1;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.mb-jalali-picker-nav:hover {
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+
+.mb-jalali-picker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.mb-jalali-picker-weekday {
+  text-align: center;
+  font-size: 11px;
+  color: #718096;
+  font-weight: 500;
+}
+
+.mb-jalali-picker-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.mb-jalali-picker-day {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  color: #2d3748;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.mb-jalali-picker-day:hover:not(.mb-jalali-picker-day-empty) {
+  background: #ebf8ff;
+  color: #4299e1;
+}
+
+.mb-jalali-picker-day-empty {
+  cursor: default;
+  visibility: hidden;
+}
